@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepLog — Production Fitness & Workout Logger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Offline / Sync Status Banner -->
+  <div id="sync-banner" class="sync-bar online">Online • Data Synced</div>
+
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="container auth-box">
+    <h1>RepLog</h1>
+    <p class="subtitle">Production Fitness & Workout Logger</p>
+    <form id="login-form">
+      <input type="text" id="username-input" placeholder="Your Name (e.g., Judie Dandan)" required />
+      <input type="email" id="email-input" placeholder="Email (e.g., judie@miit.edu.ph)" required />
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="hidden">
+    <nav class="navbar">
+      <div class="brand">RepLog <span class="badge">v1.0 Prod</span></div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-route="dashboard">Dashboard</button>
+        <button class="nav-btn" data-route="workouts">Workouts</button>
+        <button class="nav-btn" data-route="tests">Test Suite</button>
+        <button id="toggle-offline-btn" class="btn-secondary">Simulate Offline</button>
+        <button id="logout-btn" class="btn-danger">Logout</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- DASHBOARD -->
+      <section id="route-dashboard" class="route-section">
+        <h2>Welcome back, <span id="user-display"></span>!</h2>
+        <div class="stats-grid">
+          <div class="card"><h3>Total Workouts</h3><p id="stat-workouts" class="stat-num">0</p></div>
+          <div class="card"><h3>Total Sets</h3><p id="stat-sets" class="stat-num">0</p></div>
+          <div class="card"><h3>Volume Lifted</h3><p id="stat-volume" class="stat-num">0 kg</p></div>
+          <div class="card"><h3>Pending Sync</h3><p id="stat-sync" class="stat-num">0</p></div>
+        </div>
+        <h3>Recent Workouts</h3>
+        <div id="recent-list" class="list-stack"></div>
+      </section>
+
+      <!-- WORKOUTS (CREATE, EDIT, DELETE) -->
+      <section id="route-workouts" class="route-section hidden">
+        <h2 id="form-heading">Log New Workout</h2>
+        <form id="workout-form" class="card form-grid">
+          <input type="hidden" id="edit-id" />
+          <input type="text" id="w-title" placeholder="Session Title" required />
+          <input type="date" id="w-date" required />
+          <select id="w-exercise" required>
+            <option value="Push-up">Push-up (Chest)</option>
+            <option value="Bench Press">Bench Press (Chest)</option>
+            <option value="Pull-up">Pull-up (Back)</option>
+            <option value="Goblet Squat">Goblet Squat (Legs)</option>
+            <option value="Plank">Plank (Core)</option>
+          </select>
+          <input type="number" id="w-sets" placeholder="Sets" min="1" required />
+          <input type="number" id="w-reps" placeholder="Reps" min="1" required />
+          <input type="number" id="w-weight" placeholder="Weight (kg)" min="0" step="0.5" required />
+          <button type="submit" class="btn-primary" id="save-btn">Save Workout</button>
+        </form>
+        <div id="workout-list" class="list-stack"></div>
+      </section>
+
+      <!-- AUTOMATED UNIT & INTEGRATION TESTS VIEW -->
+      <section id="route-tests" class="route-section hidden">
+        <h2>Unit & Integration Test Runner</h2>
+        <p class="subtitle">Verifies core calculations, CRUD state, validation, and offline sync queue.</p>
+        <button id="run-tests-btn" class="btn-primary" style="max-width:220px; margin-bottom:1rem;">Run All Tests</button>
+        <div id="test-results" class="list-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>

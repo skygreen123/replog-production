@@ -1,0 +1,12 @@
+{
+  "name": "replog-capstone",
+  "version": "1.0.0",
+  "description": "RepLog Fitness & Workout Logger - Production Build",
+  "scripts": {
+    "build": "ionic build --prod",
+    "build:web": "mkdir -p www && cp index.html style.css app.js sw.js www/",
+    "cap:android": "npx cap add android && npx cap sync android",
+    "cap:ios": "npx cap add ios && npx cap sync ios",
+    "test": "node tests.js"
+  }
+}

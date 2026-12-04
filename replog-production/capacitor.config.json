@@ -1,0 +1,6 @@
+{
+  "appId": "com.miit.replog",
+  "appName": "RepLog Fitness",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
